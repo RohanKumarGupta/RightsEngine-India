@@ -1,0 +1,30 @@
+TO THE BANKING OMBUDSMAN
+
+1. Details of the Complainant:
+Name: {{complainant_name}}
+Address: {{complainant_address}}
+
+2. Details of the Bank:
+Bank Name: {{bank_name}}
+Branch: {{bank_branch}}
+
+3. Account Information:
+Account No.: {{account_number}}
+IFSC Code: {{ifsc_code}}
+
+4. Details of the Complaint:
+Category: {{complaint_category}}
+Amount Involved: {{amount}}
+Transaction Date: {{date}}
+
+5. Statement of Facts:
+{{complaint_facts}}
+
+6. Relief Requested:
+{{relief_sought}}
+
+7. Evidence:
+{{evidence_list}}
+
+Date:
+Signature:

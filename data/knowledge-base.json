@@ -1,0 +1,181 @@
+{
+  "forums": {
+    "ecommerce_grievance": {
+      "name": "E-Commerce Grievance Officer",
+      "description": "Internal grievance mechanism mandated for all e-commerce platforms",
+      "governing_law": "Consumer Protection (E-Commerce) Rules, 2020",
+      "applicable_categories": ["ecommerce"],
+      "acknowledgement_hours": 48,
+      "resolution_days": 30,
+      "portal_url": "Varies by platform",
+      "filing_instructions": ["Visit the e-commerce platform's help/support section", "Look for 'Grievance Officer' contact details (usually in Terms & Conditions or Contact Us page)", "Email your complaint with order details, issue description, and desired resolution", "Keep the acknowledgement email as proof"],
+      "escalation_path": ["nch", "dcdrc"]
+    },
+    "nch": {
+      "name": "National Consumer Helpline",
+      "description": "Pre-litigation mediation and alternate dispute resolution",
+      "governing_law": "Department of Consumer Affairs, MoCA",
+      "applicable_categories": ["ecommerce", "telecom", "banking", "product", "government"],
+      "resolution_days": 45,
+      "contact": "1800-11-4000 / 1915",
+      "portal_url": "https://consumerhelpline.gov.in",
+      "filing_instructions": ["Register on consumerhelpline.gov.in or call 1800-11-4000", "Select the company and describe your complaint", "Upload supporting documents", "Track status via your registered account"],
+      "escalation_path": ["dcdrc"]
+    },
+    "trai": {
+      "name": "TRAI / Telecom Appellate",
+      "description": "Telecom service complaint redressal",
+      "governing_law": "Telecom Consumers Protection & Redressal of Grievances Regulations, 2012",
+      "applicable_categories": ["telecom"],
+      "resolution_days": 3,
+      "appeal_window_days": 30,
+      "portal_url": "Call 198 (Service Provider Complaint Centre)",
+      "filing_instructions": ["Call 198 to register complaint with your telecom provider's Complaint Centre", "Note down the unique docket/ticket number", "If unresolved in 3 days, escalate to the provider's Appellate Authority", "File appeal within 30 days of complaint"],
+      "escalation_path": ["nch", "dcdrc"]
+    },
+    "banking_ombudsman": {
+      "name": "RBI Banking Ombudsman",
+      "description": "Integrated Ombudsman for banking, NBFC, and payment system complaints",
+      "governing_law": "Reserve Bank - Integrated Ombudsman Scheme, 2021",
+      "applicable_categories": ["banking"],
+      "pre_requisite": "Must complain to bank first and wait 30 days or receive rejection",
+      "resolution_days": 30,
+      "compensation_cap": 2000000,
+      "harassment_cap": 100000,
+      "portal_url": "https://cms.rbi.org.in",
+      "filing_instructions": ["First file complaint with your bank and wait 30 days", "If unsatisfied, visit cms.rbi.org.in", "Register and file complaint with bank's complaint reference number", "Upload supporting documents (bank statements, correspondence)", "Track status on the CMS portal"],
+      "escalation_path": ["dcdrc"]
+    },
+    "dcdrc": {
+      "name": "District Consumer Disputes Redressal Commission",
+      "description": "First-tier consumer tribunal for disputes up to ₹50 Lakhs",
+      "governing_law": "Consumer Protection Act, 2019 — Sections 34, 35",
+      "applicable_categories": ["ecommerce", "telecom", "banking", "product", "government"],
+      "pecuniary_limit": 5000000,
+      "resolution_days": 90,
+      "limitation_years": 2,
+      "portal_url": "https://edaakhil.nic.in",
+      "filing_instructions": ["File complaint on edaakhil.nic.in (e-filing portal)", "Pay court fee as per state rules (usually ₹100-500 based on claim amount)", "Submit signed complaint with verification affidavit", "Attach all evidence as annexures", "Serve notice to opposite party"],
+      "escalation_path": ["scdrc"]
+    },
+    "scdrc": {
+      "name": "State Consumer Disputes Redressal Commission",
+      "description": "Second-tier tribunal for disputes ₹50L to ₹2Cr, and appeals against District orders",
+      "governing_law": "Consumer Protection Act, 2019 — Sections 47, 51",
+      "applicable_categories": ["ecommerce", "telecom", "banking", "product", "government"],
+      "pecuniary_limit_min": 5000000,
+      "pecuniary_limit_max": 20000000,
+      "appeal_window_days": 45,
+      "portal_url": "https://edaakhil.nic.in",
+      "escalation_path": ["ncdrc"]
+    },
+    "ncdrc": {
+      "name": "National Consumer Disputes Redressal Commission",
+      "description": "Apex consumer tribunal for disputes above ₹2Cr, and appeals against State orders",
+      "governing_law": "Consumer Protection Act, 2019 — Sections 58, 67",
+      "applicable_categories": ["ecommerce", "telecom", "banking", "product", "government"],
+      "pecuniary_limit_min": 20000000,
+      "appeal_window_days": 50,
+      "portal_url": "https://ncdrc.nic.in"
+    },
+    "cpgrams": {
+      "name": "CPGRAMS",
+      "description": "Centralized Public Grievance Redress and Monitoring System for government services",
+      "governing_law": "DARPG, Ministry of Personnel",
+      "applicable_categories": ["government"],
+      "resolution_days": 21,
+      "appeal_days": 30,
+      "portal_url": "https://pgportal.gov.in",
+      "filing_instructions": ["Register on pgportal.gov.in", "Select the relevant Ministry/Department", "Describe your grievance in max 2000 characters", "Upload supporting documents (PDF, max 4MB)", "Track status with the registration number"],
+      "escalation_path": ["dcdrc"]
+    },
+    "rti": {
+      "name": "Right to Information",
+      "description": "Statutory framework for accessing information from public authorities",
+      "governing_law": "Right to Information Act, 2005",
+      "applicable_categories": ["rti"],
+      "application_fee": 10,
+      "standard_disposal_days": 30,
+      "urgent_disposal_hours": 48,
+      "first_appeal_window_days": 30,
+      "second_appeal_window_days": 90,
+      "portal_url": "https://rtionline.gov.in",
+      "filing_instructions": ["Visit rtionline.gov.in for central departments", "Select the public authority", "Write clear, specific questions (not opinions)", "Pay ₹10 application fee online", "Track application status with registration number"],
+      "escalation_path": ["first_appeal", "information_commission"]
+    }
+  },
+  "sections": {
+    "CPA_2_7": { "act": "Consumer Protection Act, 2019", "section": "Section 2(7)", "topic": "Consumer Definition", "plain_language": "You are a 'consumer' if you bought goods or services for personal use (not for resale). This gives you the right to file a complaint." },
+    "CPA_2_11": { "act": "Consumer Protection Act, 2019", "section": "Section 2(11)", "topic": "Deficiency in Service", "plain_language": "If a service provider fails to meet the quality, nature, or manner of performance they promised, that's a 'deficiency in service' — and you can complain." },
+    "CPA_2_47": { "act": "Consumer Protection Act, 2019", "section": "Section 2(47)", "topic": "Unfair Trade Practice", "plain_language": "If a company makes false claims, refuses to give receipts, or won't refund within 30 days, that's an 'unfair trade practice' — a serious legal violation." },
+    "CPA_35": { "act": "Consumer Protection Act, 2019", "section": "Section 35", "topic": "Filing Complaint", "plain_language": "This section gives you the right to file a complaint before the Consumer Commission about defective goods, deficient services, or unfair trade practices." },
+    "CPA_38": { "act": "Consumer Protection Act, 2019", "section": "Section 38", "topic": "Procedure on Admission", "plain_language": "Once your complaint is admitted, the company must respond within 30 days. The case should be decided within 3 months (5 months if product testing is needed)." },
+    "CPA_69": { "act": "Consumer Protection Act, 2019", "section": "Section 69", "topic": "Limitation Period", "plain_language": "You must file your complaint within 2 years from when the problem occurred. Don't wait too long!" },
+    "CPA_72": { "act": "Consumer Protection Act, 2019", "section": "Section 72", "topic": "Penalty for Non-Compliance", "plain_language": "If the company ignores a Consumer Commission order, they can face jail time (1 month to 3 years) and fines up to ₹10 lakhs." },
+    "ECOM_R4": { "act": "E-Commerce Rules, 2020", "section": "Rule 4", "topic": "E-Commerce Entity Duties", "plain_language": "Every e-commerce platform must have a Grievance Officer, acknowledge your complaint within 48 hours, and resolve it within 30 days." },
+    "ECOM_R5": { "act": "E-Commerce Rules, 2020", "section": "Rule 5", "topic": "Marketplace Duties", "plain_language": "Marketplaces like Amazon/Flipkart must clearly show seller details, return policies, and country of origin for products." },
+    "ECOM_R6": { "act": "E-Commerce Rules, 2020", "section": "Rule 6", "topic": "Seller Duties", "plain_language": "Online sellers cannot engage in unfair practices and must honor return/cancellation requests as per their stated policy." },
+    "RBI_UNAUTH": { "act": "RBI Circular, 2017", "section": "DBR.No.Leg.BC.78", "topic": "Unauthorized Transaction Liability", "plain_language": "If you report an unauthorized bank transaction within 3 days, you have ZERO liability. Report within 4-7 days and your liability is capped at ₹5,000-₹25,000." },
+    "RBI_TAT": { "act": "RBI Circular, 2019", "section": "DPSS.CO.PD.No.629", "topic": "Failed Transaction TAT", "plain_language": "If a UPI/ATM/card transaction fails, the bank must reverse your money within 1 day. If they delay, they must pay you ₹100 per day as penalty — automatically." },
+    "RTI_6": { "act": "RTI Act, 2005", "section": "Section 6", "topic": "RTI Application", "plain_language": "You can ask any government department for information by paying just ₹10. They must respond within 30 days." },
+    "RTI_7": { "act": "RTI Act, 2005", "section": "Section 7", "topic": "Disposal Timeline", "plain_language": "The department must give you the information within 30 days. If it concerns someone's life or liberty, they must respond within 48 hours." },
+    "RTI_19": { "act": "RTI Act, 2005", "section": "Section 19", "topic": "Appeals", "plain_language": "If your RTI is denied or ignored, you can file a First Appeal within 30 days, then a Second Appeal to the Information Commission within 90 days." },
+    "TRAI_2012": { "act": "TRAI Regulations, 2012", "section": "Grievance Redressal", "topic": "Telecom Complaints", "plain_language": "Your telecom provider must resolve complaints within 3 days. If they don't, you can appeal to their Appellate Authority within 30 days." }
+  },
+  "categories": {
+    "ecommerce": {
+      "name": "E-Commerce Dispute",
+      "keywords": ["amazon", "flipkart", "myntra", "snapdeal", "meesho", "ajio", "nykaa", "swiggy", "zomato", "order", "delivery", "refund", "return", "replacement", "damaged", "wrong product", "not delivered", "cancelled", "online shopping", "cash on delivery", "cod", "emi", "seller", "marketplace"],
+      "default_forum": "ecommerce_grievance",
+      "applicable_sections": ["CPA_2_7", "CPA_2_47", "CPA_35", "ECOM_R4", "ECOM_R5", "ECOM_R6"]
+    },
+    "telecom": {
+      "name": "Telecom Issue",
+      "keywords": ["airtel", "jio", "vi", "vodafone", "idea", "bsnl", "mtnl", "broadband", "mobile", "network", "signal", "data", "recharge", "plan", "bill", "billing", "call drop", "otp", "sim", "port", "porting", "mnp", "spam", "sms", "caller", "trai", "dnd"],
+      "default_forum": "trai",
+      "applicable_sections": ["CPA_2_7", "CPA_2_11", "CPA_35", "TRAI_2012"]
+    },
+    "banking": {
+      "name": "Banking / Financial Issue",
+      "keywords": ["bank", "sbi", "hdfc", "icici", "axis", "kotak", "pnb", "bob", "canara", "upi", "paytm", "phonepe", "gpay", "google pay", "neft", "rtgs", "imps", "atm", "debit card", "credit card", "emi", "loan", "interest", "fraud", "unauthorized", "transaction", "failed", "deducted", "not credited", "account", "wallet", "insurance"],
+      "default_forum": "banking_ombudsman",
+      "applicable_sections": ["CPA_2_7", "CPA_2_11", "CPA_35", "RBI_UNAUTH", "RBI_TAT"]
+    },
+    "product": {
+      "name": "Defective Product / Service",
+      "keywords": ["defective", "broken", "faulty", "warranty", "guarantee", "repair", "service center", "quality", "substandard", "expired", "adulterated", "dangerous", "unsafe", "appliance", "electronics", "car", "vehicle", "builder", "flat", "apartment", "real estate", "hospital", "doctor", "medical"],
+      "default_forum": "dcdrc",
+      "applicable_sections": ["CPA_2_7", "CPA_2_11", "CPA_2_47", "CPA_35", "CPA_69"]
+    },
+    "government": {
+      "name": "Government Service Issue",
+      "keywords": ["government", "passport", "aadhaar", "pan", "ration", "pension", "railway", "irctc", "post office", "electricity", "water", "municipal", "corporation", "panchayat", "license", "permit", "certificate", "delay", "corruption"],
+      "default_forum": "cpgrams",
+      "applicable_sections": ["CPA_2_7", "CPA_2_11", "CPA_35"]
+    },
+    "rti": {
+      "name": "Right to Information Request",
+      "keywords": ["rti", "right to information", "information", "disclosure", "transparency", "public authority", "government records", "file notings", "official data"],
+      "default_forum": "rti",
+      "applicable_sections": ["RTI_6", "RTI_7", "RTI_19"]
+    }
+  },
+  "companies": {
+    "amazon": { "name": "Amazon India", "grievance_email": "grievance-officer@amazon.in", "category": "ecommerce" },
+    "flipkart": { "name": "Flipkart Internet Pvt Ltd", "grievance_email": "grievanceofficer@flipkart.com", "category": "ecommerce" },
+    "myntra": { "name": "Myntra Designs Pvt Ltd", "grievance_email": "grievanceofficer@myntra.com", "category": "ecommerce" },
+    "swiggy": { "name": "Bundl Technologies Pvt Ltd (Swiggy)", "category": "ecommerce" },
+    "zomato": { "name": "Zomato Ltd", "category": "ecommerce" },
+    "airtel": { "name": "Bharti Airtel Ltd", "category": "telecom" },
+    "jio": { "name": "Reliance Jio Infocomm Ltd", "category": "telecom" },
+    "vi": { "name": "Vodafone Idea Ltd", "category": "telecom" },
+    "bsnl": { "name": "Bharat Sanchar Nigam Ltd", "category": "telecom" },
+    "sbi": { "name": "State Bank of India", "category": "banking" },
+    "hdfc": { "name": "HDFC Bank Ltd", "category": "banking" },
+    "icici": { "name": "ICICI Bank Ltd", "category": "banking" },
+    "axis": { "name": "Axis Bank Ltd", "category": "banking" },
+    "kotak": { "name": "Kotak Mahindra Bank Ltd", "category": "banking" },
+    "paytm": { "name": "One97 Communications Ltd (Paytm)", "category": "banking" },
+    "phonepe": { "name": "PhonePe Pvt Ltd", "category": "banking" }
+  }
+}

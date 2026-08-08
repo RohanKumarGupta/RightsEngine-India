@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Details - Nyaya</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .case-container { padding-top: 40px; padding-bottom: 40px; }
+    .section-title { font-size:18px; font-weight:700; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:24px; margin-top:40px; }
+    .grid-info { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px; }
+    .info-label { font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; margin-bottom:4px; }
+    .info-value { font-size:15px; font-weight:500; }
+    
+    .legal-chip { display:inline-block; padding:8px 16px; background:#f5f0eb; border:1px solid #ebd8c3; border-radius:var(--radius-md); font-size:14px; font-weight:600; color:var(--primary); margin-right:8px; margin-bottom:8px; }
+    
+    .evidence-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:16px; }
+    .evidence-card { border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; text-align:center; transition:all 0.2s; cursor:pointer; }
+    .evidence-card:hover { border-color:var(--primary); background:rgba(235,126,35,0.02); }
+  </style>
+</head>
+<body>
+  
+  <div class="container case-container two-column two-column-main" id="mainContent" style="display:none;">
+    
+    <!-- Left Column: Case Content -->
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+        <h1 id="caseTitle" style="font-size:32px; font-weight:700; line-height:1.2; margin-right:16px;">Loading...</h1>
+        <span id="caseStatusBadge" class="badge">...</span>
+      </div>
+      
+      <div id="caseTags" style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;"></div>
+      
+      <!-- Reasoning Transparency Panel -->
+      <div id="reasoningPanel" class="reasoning-panel" style="display:none;">
+        <button class="reasoning-toggle" id="reasoningToggle">
+          <span id="confidenceBadge" class="confidence-badge"></span>
+          <span>Why this forum?</span>
+          <span class="toggle-arrow">▾</span>
+        </button>
+        <div class="reasoning-content">
+          <div class="reasoning-why" id="reasoningWhy"></div>
+          <div class="reasoning-rule" id="reasoningRule"></div>
+          <div class="reasoning-alternatives-title">Other forums considered</div>
+          <div id="reasoningAlternatives"></div>
+          <div class="reasoning-tip" id="reasoningTip"></div>
+        </div>
+      </div>
+      
+      <p id="caseDesc" style="font-size:16px; color:var(--text-secondary); line-height:1.6; margin-bottom:32px; padding:16px; background:white; border:1px solid var(--border); border-radius:var(--radius-md);"></p>
+      
+      <div class="grid-info">
+        <div><div class="info-label">Opposing Party</div><div class="info-value" id="caseParty">-</div></div>
+        <div><div class="info-label">Disputed Amount</div><div class="info-value" id="caseAmount">-</div></div>
+        <div><div class="info-label">Incident Date</div><div class="info-value" id="caseDate">-</div></div>
+        <div><div class="info-label">Order Reference</div><div class="info-value" id="caseRef">-</div></div>
+      </div>
+      
+      <h2 class="section-title">Rights & Legal Analysis</h2>
+      <div id="legalSection">
+        <p style="color:var(--text-muted); font-size:14px; margin-bottom:16px;">Based on your case, the following consumer protection laws apply:</p>
+        <div id="legalChips"></div>
+      </div>
+      
+      <h2 class="section-title" style="display:flex; justify-content:space-between; align-items:center;">
+        Drafted Complaint
+        <button id="btnReviewDraft" class="btn btn-primary btn-sm" style="display:none;">Review & Edit</button>
+      </h2>
+      <div id="draftSection" style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; min-height:100px;">
+        <div class="skeleton" style="height:20px; width:100%; margin-bottom:12px"></div>
+        <div class="skeleton" style="height:20px; width:90%; margin-bottom:12px"></div>
+        <div class="skeleton" style="height:20px; width:80%;"></div>
+      </div>
+      
+      <div id="actionContainer" style="margin-top:24px; padding:24px; background:var(--bg-color); border:1px dashed var(--border); border-radius:var(--radius-md); text-align:center;">
+        <p style="margin-bottom:16px; font-weight:500; color:var(--text-secondary);" id="actionText">Waiting for agent to finish drafting.</p>
+        <button id="btnPrimaryAction" class="btn btn-primary" style="display:none;">Action</button>
+      </div>
+
+      <h2 class="section-title">Evidence</h2>
+      <div class="evidence-grid" id="evidenceGrid">
+        <!-- Rendered by JS -->
+      </div>
+      
+      <div id="escalationSection" style="display:none; margin-top:40px; padding:24px; background:#fff5f5; border:1px solid #fecaca; border-radius:var(--radius-md);">
+        <h3 style="color:var(--status-red); margin-bottom:8px; font-size:18px;">Escalation Needed</h3>
+        <p style="color:#b91c1c; font-size:14px; margin-bottom:16px;">The opposing party has not responded within the statutory deadline. We can now escalate this to the consumer court.</p>
+        <button id="btnEscalate" class="btn btn-danger">Escalate Case</button>
+      </div>
+      
+    </div>
+    
+    <!-- Right Column: Activity Panel -->
+    <div>
+      <div class="card" style="position:sticky; top:88px;">
+        <h3 style="font-size:18px; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+          Agent Activity <span class="badge" style="background:#e0f2fe; color:#0369a1; font-size:11px;">LIVE</span>
+        </h3>
+        
+        <div id="deadlineContainer" class="countdown-container" style="margin-bottom:32px; display:none;">
+          <div class="countdown-value" id="deadlineValue">--</div>
+          <div class="countdown-label" id="deadlineLabel">--</div>
+        </div>
+        
+        <div class="activity-panel" id="activityTimeline">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/case.js"></script>
+</body>
+</html>

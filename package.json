@@ -1,0 +1,17 @@
+{
+  "name": "nyaya",
+  "version": "1.0.0",
+  "description": "Multi-agent consumer rights copilot for India",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "better-sqlite3": "^11.3.0",
+    "multer": "^1.4.5-lts.1",
+    "cookie-parser": "^1.4.6",
+    "uuid": "^10.0.0"
+  }
+}

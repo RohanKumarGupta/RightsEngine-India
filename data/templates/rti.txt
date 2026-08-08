@@ -1,0 +1,19 @@
+APPLICATION UNDER SECTION 6(1) OF THE RIGHT TO INFORMATION ACT, 2005
+
+To,
+The Public Information Officer (PIO)
+{{public_authority}}
+{{authority_address}}
+
+1. Full Name of the Applicant: {{complainant_name}}
+2. Address: {{complainant_address}}
+3. Details of Information Sought:
+{{complaint_facts}}
+
+4. Fee Details:
+Application fee of Rs. 10/- has been paid via {{fee_details}}.
+
+5. Whether applicant belongs to BPL category: No
+
+Date:
+Signature of Applicant

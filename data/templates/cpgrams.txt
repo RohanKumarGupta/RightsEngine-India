@@ -1,0 +1,17 @@
+CPGRAMS GRIEVANCE FORM
+
+Department/Ministry: {{department_name}}
+Complainant Name: {{complainant_name}}
+Contact Details: {{complainant_address}}
+
+Grievance Description:
+{{complaint_facts}}
+
+Date of Incident: {{date}}
+Amount/Value (if any): {{amount}}
+
+Relief Requested:
+{{relief_sought}}
+
+Documents Attached:
+{{evidence_list}}

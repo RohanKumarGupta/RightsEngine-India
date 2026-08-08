@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File a Complaint - Nyaya</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .intake-container { max-width: 640px; margin: 40px auto; }
+    .step-content { display: none; animation: fadeIn 0.3s ease; }
+    .step-content.active { display: block; }
+    textarea.form-control { resize: vertical; min-height: 160px; }
+    .file-list { margin-top: 16px; display:flex; flex-direction:column; gap:8px; }
+    .file-item { display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg-color); border:1px solid var(--border); border-radius:var(--radius-sm); }
+  </style>
+</head>
+<body>
+  
+  <div class="container intake-container">
+    <div class="steps-container" id="stepsIndicator">
+      <div class="step active" data-step="1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Describe</span>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Details</span>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Evidence</span>
+      </div>
+      <div class="step" data-step="4">
+        <div class="step-circle">4</div>
+        <span class="step-label">Review</span>
+      </div>
+    </div>
+
+    <div class="card" style="min-height:400px; display:flex; flex-direction:column;">
+      <!-- Step 1: Describe -->
+      <div class="step-content active" id="step1">
+        <h2 style="margin-bottom:8px;">What happened?</h2>
+        <p style="color:var(--text-muted); margin-bottom:24px; font-size:15px;">Tell us about the issue in your own words. Nyaya's AI will analyze this to figure out your rights.</p>
+        <textarea id="issueDescription" class="form-control" placeholder="e.g. I bought a refrigerator from Amazon on 15th Jan, but it was delivered broken. Customer care is refusing to replace it..."></textarea>
+      </div>
+
+      <!-- Step 2: Details -->
+      <div class="step-content" id="step2">
+        <h2 style="margin-bottom:8px;">A few more details</h2>
+        <p style="color:var(--text-muted); margin-bottom:24px; font-size:15px;">We extracted these facts from your description. Please review and fill in the blanks.</p>
+        
+        <div id="loadingExtract" style="display:none; text-align:center; padding:40px 0;">
+          <div class="activity-dot status-progress" style="position:relative; left:0; margin:0 auto 16px;"></div>
+          <p>Nyaya AI is analyzing your case...</p>
+        </div>
+
+        <div id="detailsForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">Opposing Party (Company/Seller)</label>
+            <input type="text" id="opposingParty" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Incident / Purchase</label>
+            <input type="date" id="incidentDate" class="form-control">
+          </div>
+          <div class="two-column" style="gap:16px;">
+            <div class="form-group">
+              <label class="form-label">Disputed Amount (₹)</label>
+              <input type="number" id="disputedAmount" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Order / Reference Number</label>
+              <input type="text" id="orderRef" class="form-control">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Evidence -->
+      <div class="step-content" id="step3">
+        <h2 style="margin-bottom:8px;">Upload Evidence</h2>
+        <p style="color:var(--text-muted); margin-bottom:24px; font-size:15px;">Invoices, chat screenshots, or emails. This strengthens your case.</p>
+        
+        <div class="file-dropzone" id="dropzone">
+          <div style="font-size:32px; margin-bottom:16px;">📄</div>
+          <p style="font-weight:600;">Drag & drop files here</p>
+          <p style="font-size:13px; color:var(--text-muted); margin-top:8px;">or click to browse (PDF, JPG, PNG)</p>
+          <input type="file" id="fileInput" multiple style="display:none;" accept=".pdf,image/*">
+        </div>
+        
+        <div class="file-list" id="fileList"></div>
+      </div>
+
+      <!-- Step 4: Review -->
+      <div class="step-content" id="step4">
+        <h2 style="margin-bottom:8px;">Review & Submit</h2>
+        <p style="color:var(--text-muted); margin-bottom:24px; font-size:15px;">Check the details before we assign an agent to your case.</p>
+        
+        <div style="background:var(--bg-color); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; margin-bottom:24px;">
+          <h4 style="font-size:13px; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">Case Summary</h4>
+          <p id="reviewDesc" style="font-size:14px; margin-bottom:16px;"></p>
+          
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; font-size:14px;">
+            <div><strong style="color:var(--text-muted); font-size:12px; display:block;">Against</strong><span id="reviewParty"></span></div>
+            <div><strong style="color:var(--text-muted); font-size:12px; display:block;">Date</strong><span id="reviewDate"></span></div>
+            <div><strong style="color:var(--text-muted); font-size:12px; display:block;">Amount</strong><span id="reviewAmount"></span></div>
+            <div><strong style="color:var(--text-muted); font-size:12px; display:block;">Files</strong><span id="reviewFiles">0 files attached</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:auto; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between;">
+        <button class="btn btn-secondary" id="btnBack" style="visibility:hidden;">Back</button>
+        <button class="btn btn-primary" id="btnNext">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/intake.js"></script>
+</body>
+</html>

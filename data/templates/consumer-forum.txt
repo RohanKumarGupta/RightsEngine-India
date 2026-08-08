@@ -1,0 +1,32 @@
+BEFORE THE DISTRICT/STATE/NATIONAL CONSUMER DISPUTES REDRESSAL COMMISSION AT {{district}}
+
+IN THE MATTER OF:
+{{complainant_name}}
+{{complainant_address}}
+...Complainant
+
+VERSUS
+
+{{opposite_party_name}}
+{{opposite_party_address}}
+...Opposite Party
+
+COMPLAINT UNDER SECTION 35 OF THE CONSUMER PROTECTION ACT, 2019
+
+MOST RESPECTFULLY SHOWETH:
+1. That the Complainant is a consumer under Section 2(7) of the Consumer Protection Act.
+2. That this complaint pertains to the transaction dated {{date}} for the amount of {{amount}}.
+3. Facts of the complaint:
+{{complaint_facts}}
+4. Legal Grounds:
+{{sections_cited}}
+5. Relief Sought:
+{{relief_sought}}
+
+EVIDENCE ANNEXED:
+{{evidence_list}}
+
+Place:
+Date:
+
+(Signature of Complainant)

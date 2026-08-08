@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Nyaya</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .stats-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px; margin-bottom:32px; }
+    .stat-card { background:var(--surface); padding:24px; border-radius:var(--radius-lg); border:1px solid var(--border); box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:8px; }
+    .stat-value { font-size:40px; font-weight:700; color:var(--text-primary); line-height:1; }
+    .stat-label { font-size:14px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; }
+    
+    .charts-grid { display:grid; grid-template-columns:1fr; gap:32px; margin-bottom:32px; }
+    @media (min-width: 1024px) { .charts-grid { grid-template-columns:1fr 1fr; } }
+    
+    .chart-card { background:var(--surface); padding:24px; border-radius:var(--radius-lg); border:1px solid var(--border); box-shadow:var(--shadow-sm); }
+    .chart-card h3 { font-size:16px; margin-bottom:24px; color:var(--text-secondary); }
+    
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:16px; text-align:left; border-bottom:1px solid var(--border); font-size:14px; }
+    th { font-weight:600; color:var(--text-muted); text-transform:uppercase; font-size:12px; }
+    tr:last-child td { border-bottom:none; }
+  </style>
+</head>
+<body>
+  
+  <div class="container" style="padding-top:40px; padding-bottom:64px;">
+    
+    <div style="margin-bottom:32px;">
+      <h1 style="font-size:32px; font-weight:700;">Analytics & Insights</h1>
+      <p style="color:var(--text-muted); margin-top:8px;">Track complaint resolution patterns across all Nyaya users.</p>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Cases Handled</div>
+        <div class="stat-value" id="statTotal">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Resolution Rate</div>
+        <div class="stat-value" id="statRate">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Days to Resolution</div>
+        <div class="stat-value" id="statTime">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Escalations</div>
+        <div class="stat-value" id="statEscalations">--</div>
+      </div>
+    </div>
+    
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Resolution Rate by Forum</h3>
+        <div class="chart-container"><canvas id="barChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Cases by Category</h3>
+        <div class="chart-container"><canvas id="doughnutChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Monthly Filing Trend</h3>
+        <div class="chart-container"><canvas id="lineChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Escalation Effectiveness</h3>
+        <div class="chart-container"><canvas id="horizontalBarChart"></canvas></div>
+      </div>
+    </div>
+    
+    <div class="chart-card">
+      <h3>Recent Public Resolutions</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Opposing Party</th>
+              <th>Result</th>
+              <th>Time Taken</th>
+            </tr>
+          </thead>
+          <tbody id="activityLog">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>
